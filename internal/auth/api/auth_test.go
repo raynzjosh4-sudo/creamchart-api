@@ -13,7 +13,7 @@ import (
 func TestSignUpLoginAndMeFlow(t *testing.T) {
 	store := functions.NewStore("test-secret", "")
 	mux := http.NewServeMux()
-	RegisterRoutes(mux, store)
+	RegisterRoutes(mux, store, nil)
 
 	// 1. Sign up
 	signUpBody, _ := json.Marshal(map[string]string{

@@ -4,6 +4,8 @@ import (
 	"creamchart-api/internal/auth/api"
 	"creamchart-api/internal/auth/functions"
 	configfunctions "creamchart-api/internal/config/functions"
+	emailapi "creamchart-api/internal/email/api"
+	emailfunctions "creamchart-api/internal/email/functions"
 	"encoding/json"
 	"log"
 	"net/http"
@@ -19,13 +21,15 @@ func main() {
 	}
 	secret := os.Getenv("AUTH_SECRET")
 	authStore := functions.NewStore(secret, "data/users.json")
+	otpStore := emailfunctions.NewOTPStore()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
 	})
-	api.RegisterRoutes(mux, authStore)
+	api.RegisterRoutes(mux, authStore, otpStore)
+	emailapi.RegisterRoutes(mux, otpStore)
 
 	handler := withCORS(mux)
 	log.Printf("CreamChart Go API listening on :%s", port)

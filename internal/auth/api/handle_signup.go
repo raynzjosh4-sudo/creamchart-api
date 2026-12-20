@@ -3,6 +3,7 @@ package api
 import (
 	"creamchart-api/internal/auth/functions"
 	"creamchart-api/internal/auth/types"
+	emailfunctions "creamchart-api/internal/email/functions"
 	"encoding/json"
 	"net/http"
 	"strings"
@@ -45,6 +46,10 @@ func HandleSignUp(store *functions.Store) http.HandlerFunc {
 			functions.WriteError(w, http.StatusInternalServerError, "failed to issue token")
 			return
 		}
+
+		go func(emailAddr, uname string) {
+			_ = emailfunctions.SendEmail(emailfunctions.RenderWelcomeEmail(emailAddr, uname))
+		}(user.Email, user.Username)
 
 		functions.WriteJSON(w, http.StatusCreated, types.AuthResponse{
 			AccessToken: token,
