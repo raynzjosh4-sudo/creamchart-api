@@ -1,0 +1,12 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Local runtime data
+data/
+
+# IDE & build outputs
+.idea/
+*.exe
+*.out
