@@ -2,6 +2,7 @@ package functions
 
 import (
 	"errors"
+	"log"
 	"strings"
 	"time"
 )
@@ -12,6 +13,18 @@ func (s *OTPStore) VerifyOTP(email string, purpose string, code string) error {
 	if normPurpose == "" {
 		normPurpose = "signup"
 	}
+
+	if baseURL, apiKey, ok := supabaseOTPConfig(); ok {
+		err := verifyOTPInSupabase(baseURL, apiKey, normEmail, normPurpose, code)
+		if err == nil {
+			return nil
+		}
+		if err.Error() == "invalid verification code" || err.Error() == "verification code has expired" {
+			return err
+		}
+		log.Printf("[OTP] Supabase verify fallback: %v", err)
+	}
+
 	key := normPurpose + ":" + normEmail
 
 	s.mu.Lock()

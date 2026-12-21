@@ -4,6 +4,7 @@ import (
 	"creamchart-api/internal/email/types"
 	"crypto/rand"
 	"fmt"
+	"log"
 	"math/big"
 	"strings"
 	"time"
@@ -21,6 +22,7 @@ func (s *OTPStore) IssueOTP(email string, purpose string) (string, error) {
 	if normPurpose == "" {
 		normPurpose = "signup"
 	}
+	expiresAt := time.Now().Add(10 * time.Minute)
 	key := normPurpose + ":" + normEmail
 
 	s.mu.Lock()
@@ -28,10 +30,16 @@ func (s *OTPStore) IssueOTP(email string, purpose string) (string, error) {
 		Email:     normEmail,
 		Code:      code,
 		Purpose:   normPurpose,
-		ExpiresAt: time.Now().Add(10 * time.Minute),
+		ExpiresAt: expiresAt,
 		Verified:  false,
 	}
 	s.mu.Unlock()
+
+	if baseURL, apiKey, ok := supabaseOTPConfig(); ok {
+		if err := saveOTPToSupabase(baseURL, apiKey, normEmail, normPurpose, code, expiresAt); err != nil {
+			log.Printf("[OTP] Supabase save warning: %v", err)
+		}
+	}
 
 	return code, nil
 }
