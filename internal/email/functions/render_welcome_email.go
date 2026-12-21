@@ -43,7 +43,7 @@ func RenderWelcomeEmail(to string, username string) types.EmailMessage {
 	return types.EmailMessage{
 		To:       to,
 		Subject:  subject,
-		HTMLBody: RenderBaseLayout(subject, "Welcome", body),
+		HTMLBody: RenderBaseLayoutWithBanner(subject, "Welcome", creamchartWelcomeBannerURL, body),
 		TextBody: fmt.Sprintf("Welcome to creamchart, %s!\n\nYour Digital Music Vault is ready.", display),
 	}
 }

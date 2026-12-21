@@ -5,11 +5,21 @@ import (
 	"html"
 )
 
-const creamchartHeroBannerURL = "https://mrcynipmpismyneyhdwh.supabase.co/storage/v1/object/public/email/Gemini_Generated_Image_69057b7ff994ed71.jpeg"
+const (
+	creamchartHeroBannerURL    = "https://mrcynipmpismyneyhdwh.supabase.co/storage/v1/object/public/email/Gemini_Generated_Image_69057b7ff994ed71.jpeg"
+	creamchartWelcomeBannerURL = "https://mrcynipmpismyneyhdwh.supabase.co/storage/v1/object/public/email/Gemini_Generated_Image_d543685af7513786.jpeg"
+)
 
 func RenderBaseLayout(preheader string, statusBadge string, bodyHTML string) string {
+	return RenderBaseLayoutWithBanner(preheader, statusBadge, creamchartHeroBannerURL, bodyHTML)
+}
+
+func RenderBaseLayoutWithBanner(preheader string, statusBadge string, bannerURL string, bodyHTML string) string {
 	safePreheader := html.EscapeString(preheader)
 	safeBadge := html.EscapeString(statusBadge)
+	if bannerURL == "" {
+		bannerURL = creamchartHeroBannerURL
+	}
 	return fmt.Sprintf(`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -80,5 +90,5 @@ func RenderBaseLayout(preheader string, statusBadge string, bodyHTML string) str
     </tr>
   </table>
 </body>
-</html>`, safePreheader, safeBadge, creamchartHeroBannerURL, bodyHTML)
+</html>`, safePreheader, safeBadge, bannerURL, bodyHTML)
 }
