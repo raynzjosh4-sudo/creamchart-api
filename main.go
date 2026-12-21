@@ -6,6 +6,7 @@ import (
 	configfunctions "creamchart-api/internal/config/functions"
 	emailapi "creamchart-api/internal/email/api"
 	emailfunctions "creamchart-api/internal/email/functions"
+	musicapi "creamchart-api/internal/music/api"
 	"encoding/json"
 	"log"
 	"net/http"
@@ -30,6 +31,7 @@ func main() {
 	})
 	api.RegisterRoutes(mux, authStore, otpStore)
 	emailapi.RegisterRoutes(mux, otpStore)
+	musicapi.RegisterRoutes(mux)
 
 	handler := withCORS(mux)
 	log.Printf("CreamChart Go API listening on :%s", port)
