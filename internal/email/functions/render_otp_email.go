@@ -23,7 +23,7 @@ func RenderOTPEmail(to string, code string, purpose string) types.EmailMessage {
       <h1 style="margin:0 0 10px 0;font-size:26px;font-weight:900;color:#FFFFFF;letter-spacing:-0.5px;">%s</h1>
       <p style="margin:0 0 24px 0;font-size:15px;line-height:23px;color:#C4C4CC;">%s</p>
 
-      <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="background-color:#121217;border:1px solid #2A2A34;border-radius:16px;margin:0 0 24px 0;">
+      <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="background-color:#121217;border:1px solid #2A2A34;border-radius:16px;margin:0 0 20px 0;">
         <tr>
           <td style="padding:22px 16px;text-align:center;">
             <div style="font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#FACD11;margin-bottom:14px;">Your 6-Digit Code</div>
@@ -33,13 +33,7 @@ func RenderOTPEmail(to string, code string, purpose string) types.EmailMessage {
         </tr>
       </table>
 
-      <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:0 auto;">
-        <tr>
-          <td align="center" style="border-radius:999px;background-color:#FACD11;">
-            <a href="https://www.creamchart.com" style="display:inline-block;padding:13px 28px;font-size:14px;font-weight:900;color:#000000;text-decoration:none;letter-spacing:0.2px;">Open creamchart &#10003;</a>
-          </td>
-        </tr>
-      </table>
+      <p style="margin:0;font-size:13px;line-height:20px;color:#8E8E96;text-align:center;">Return to the <strong style="color:#FFFFFF;">creamchart</strong> app and enter this code to continue.</p>
     `, heading, subtitle, digitBoxes)
 
 	return types.EmailMessage{

@@ -61,7 +61,7 @@ func RenderBaseLayout(preheader string, statusBadge string, bodyHTML string) str
               <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td style="font-size:12px;line-height:19px;color:#9A9AA2;">
-                    <strong style="color:#FFFFFF;">Need help?</strong> Visit <a href="https://www.creamchart.com" style="color:#FACD11;text-decoration:none;font-weight:700;">www.creamchart.com</a> or contact creamchart Support.<br/>
+                    <strong style="color:#FFFFFF;">Security Notice:</strong> This is an automated transactional message for your creamchart account.<br/>
                     If you didn't request this email, you can safely ignore it — your account remains secure.
                   </td>
                 </tr>

@@ -22,11 +22,15 @@ func SendEmail(msg types.EmailMessage) error {
 
 	if resendKey := os.Getenv("RESEND_API_KEY"); resendKey != "" {
 		payload := map[string]any{
-			"from":    from,
-			"to":      []string{msg.To},
-			"subject": msg.Subject,
-			"html":    msg.HTMLBody,
-			"text":    msg.TextBody,
+			"from":     from,
+			"reply_to": "no-reply@alphacloudes.com",
+			"to":       []string{msg.To},
+			"subject":  msg.Subject,
+			"html":     msg.HTMLBody,
+			"text":     msg.TextBody,
+			"headers": map[string]string{
+				"X-Entity-Ref-ID": fmt.Sprintf("creamchart-%d", time.Now().UnixNano()),
+			},
 		}
 		raw, _ := json.Marshal(payload)
 		req, err := http.NewRequest(http.MethodPost, "https://api.resend.com/emails", bytes.NewReader(raw))

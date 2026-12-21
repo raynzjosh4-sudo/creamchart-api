@@ -18,7 +18,7 @@ func RenderWelcomeEmail(to string, username string) types.EmailMessage {
       <h1 style="margin:0 0 10px 0;font-size:26px;font-weight:900;color:#FFFFFF;letter-spacing:-0.5px;">Welcome to creamchart, %s!</h1>
       <p style="margin:0 0 22px 0;font-size:15px;line-height:23px;color:#C4C4CC;">Your <strong style="color:#FACD11;">Digital Music Vault</strong> is live. Explore independent music, share your tracks, and build your audience from one place.</p>
 
-      <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="background-color:#15140D;border:1px solid #3F3612;border-radius:16px;margin:0 0 24px 0;">
+      <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="background-color:#15140D;border:1px solid #3F3612;border-radius:16px;margin:0 0 20px 0;">
         <tr>
           <td style="padding:20px 22px;">
             <div style="font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#FACD11;margin-bottom:12px;">Inside Your Account</div>
@@ -37,13 +37,7 @@ func RenderWelcomeEmail(to string, username string) types.EmailMessage {
         </tr>
       </table>
 
-      <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:0 auto;">
-        <tr>
-          <td align="center" style="border-radius:999px;background-color:#FACD11;">
-            <a href="https://www.creamchart.com" style="display:inline-block;padding:13px 28px;font-size:14px;font-weight:900;color:#000000;text-decoration:none;letter-spacing:0.2px;">Explore creamchart &rarr;</a>
-          </td>
-        </tr>
-      </table>
+      <p style="margin:0;font-size:13px;line-height:20px;color:#8E8E96;text-align:center;">Open the <strong style="color:#FFFFFF;">creamchart</strong> app anytime to start sharing.</p>
     `, safeName)
 
 	return types.EmailMessage{
